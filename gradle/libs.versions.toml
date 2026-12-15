@@ -3,7 +3,7 @@ fixers = "0.50.0"
 lettuce = "7.8.0.RELEASE"
 minio = "9.0.4"
 reflections = "0.10.2"
-mockk = "1.14.12"
+mockk = "1.14.13"
 
 [libraries]
 # Jackson
