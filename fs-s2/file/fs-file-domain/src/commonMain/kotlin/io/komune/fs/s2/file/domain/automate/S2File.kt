@@ -6,9 +6,6 @@ import io.komune.fs.s2.file.domain.features.command.FileInitCommand
 import io.komune.fs.s2.file.domain.features.command.FileInitiatedEvent
 import io.komune.fs.s2.file.domain.features.command.FileLogCommand
 import io.komune.fs.s2.file.domain.features.command.FileLoggedEvent
-import kotlinx.serialization.Serializable
-import s2.dsl.automate.S2Role
-import s2.dsl.automate.S2State
 import s2.dsl.automate.builder.s2Sourcing
 
 /**
@@ -37,16 +34,4 @@ object S2 {
             role = FileRole.Tracer
         }
     }
-}
-
-@Serializable
-open class FileRole(open val name: String): S2Role {
-    object Tracer: FileRole("Tracer")
-    override fun toString(): String = name
-}
-
-@Serializable
-enum class FileState(override var position: Int): S2State {
-    Exists(0),
-    Deleted(1)
 }

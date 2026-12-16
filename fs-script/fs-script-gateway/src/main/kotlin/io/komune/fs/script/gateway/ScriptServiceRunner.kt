@@ -13,8 +13,6 @@ import org.springframework.boot.context.properties.EnableConfigurationProperties
 import org.springframework.context.ConfigurableApplicationContext
 import org.springframework.stereotype.Service
 
-class ImportScriptException(message: String) : RuntimeException(message)
-
 @Service
 @EnableConfigurationProperties(FsScriptInitProperties::class, FsRetryProperties::class)
 class ScriptServiceRunner(

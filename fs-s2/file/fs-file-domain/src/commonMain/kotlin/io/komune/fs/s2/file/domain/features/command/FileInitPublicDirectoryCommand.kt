@@ -1,7 +1,6 @@
 package io.komune.fs.s2.file.domain.features.command
 
 import f2.dsl.fnc.F2Function
-import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 /**
@@ -36,14 +35,4 @@ data class FileInitPublicDirectoryCommand(
      * @example [io.komune.fs.s2.file.domain.model.FilePath.directory]
      */
     val directory: String
-)
-
-/**
- * @d2 event
- * @parent [FileInitPublicDirectoryFunction]
- */
-@Serializable
-@SerialName("FilePublicDirectoryInitializedEvent")
-data class FilePublicDirectoryInitializedEvent(
-    val path: String
 )

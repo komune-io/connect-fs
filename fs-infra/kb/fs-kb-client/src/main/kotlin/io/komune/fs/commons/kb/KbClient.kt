@@ -2,7 +2,6 @@ package io.komune.fs.commons.kb
 
 import f2.client.F2Client
 import f2.client.ktor.F2ClientBuilder
-import f2.client.ktor.common.F2DefaultJson
 import f2.client.ktor.http.HttpF2Client
 import f2.dsl.fnc.F2Function
 import f2.dsl.fnc.F2SupplierSingle
@@ -16,13 +15,11 @@ import io.ktor.client.plugins.logging.DEFAULT
 import io.ktor.client.plugins.logging.LogLevel
 import io.ktor.client.plugins.logging.Logger
 import io.ktor.client.plugins.logging.Logging
-import io.ktor.client.request.forms.FormPart
 import io.ktor.client.request.forms.formData
 import io.ktor.client.request.forms.submitFormWithBinaryData
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
 import io.ktor.http.ContentType
-import io.ktor.http.Headers
 import io.ktor.http.HttpHeaders
 import kotlinx.coroutines.flow.map
 import kotlinx.serialization.json.add
@@ -104,36 +101,5 @@ open class KbClient(val client: F2Client) {
                 }.toFormData()
             ).body()
         }
-    }
-}
-
-
-//TODO PUT THAT in F2
-class FormDataBodyBuilder {
-    private val formParts = mutableListOf<FormPart<*>>()
-
-    fun toFormData() = formData { formParts.forEach { append(it) } }
-
-    fun param(key: String, value: String, contentType: String? = null) {
-        val headers = contentType
-            ?.let { Headers.build { append(name = HttpHeaders.ContentType, value = it) } }
-            ?: Headers.Empty
-
-        formParts.add(FormPart(key = key, value = value, headers = headers))
-    }
-
-    inline fun <reified T> param(key: String, value: T) {
-        val json = F2DefaultJson.encodeToString(value)
-        param(key = key, value = json, contentType = ContentType.Application.Json.toString())
-    }
-
-    fun file(key: String, file: ByteArray, filename: String) {
-        formParts.add(
-            FormPart(
-                key = key,
-                value = file,
-                headers = Headers.build { append(name = HttpHeaders.ContentDisposition, value = "filename=$filename") }
-            )
-        )
     }
 }
