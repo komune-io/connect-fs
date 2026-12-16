@@ -15,17 +15,3 @@ data class ImportPolicies(
     @JsonProperty("encryption")
     val isEncrypted: Boolean? = null
 )
-
-@Serializable
-data class RetentionPolicy(
-    val days: Int? = null,
-    val versions: Int? = null
-)
-
-@Serializable
-data class AccessPolicy(
-    @SerialName("public")
-    @JsonProperty("public")
-    val isPublic: Boolean = false,
-    val allowedOrigins: List<String>? = null
-)

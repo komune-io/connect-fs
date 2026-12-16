@@ -17,8 +17,6 @@ import kotlinx.serialization.modules.SerializersModule
 import kotlinx.serialization.modules.polymorphic
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty
 import org.springframework.context.annotation.Configuration
-import org.springframework.stereotype.Service
-import s2.spring.automate.sourcing.S2AutomateDeciderSpring
 import s2.spring.sourcing.ssm.S2SourcingSsmAdapter
 import ssm.chaincode.dsl.model.Agent
 import ssm.chaincode.dsl.model.uri.ChaincodeUri
@@ -58,6 +56,3 @@ class FileSourcingAutomateConfig(
     )
     override fun automate() = S2.traceSourcing
 }
-
-@Service
-class FileSourcingS2Decider: S2AutomateDeciderSpring<FileEntity, FileState, FileEvent, FileId>()

@@ -2,7 +2,6 @@ package io.komune.fs.s2.file.domain.features.command
 
 import f2.dsl.fnc.F2Function
 import io.komune.fs.s2.file.domain.model.FilePath
-import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 /**
@@ -28,17 +27,4 @@ data class FileVectorizeCommand(
      * Metadata to add to the vectorized chunks of texts.
      */
     val metadata: Map<String, String> = emptyMap()
-)
-
-/**
- * @d2 event
- * @parent [FileVectorizeFunction]
- */
-@Serializable
-@SerialName("FileVectorizedEvent")
-data class FileVectorizedEvent(
-    /**
-     * Path of the vectorized file.
-     */
-    val path: FilePath
 )
